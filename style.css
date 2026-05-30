@@ -1,0 +1,802 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* BODY */
+
+body {
+
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #111827,
+        #1e293b
+    );
+
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: #ffffff;
+    overflow-x: hidden;
+    position: relative;
+
+}
+
+/* BACKGROUND GLOW EFFECT */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    top: -200px;
+    left: -200px;
+
+    width: 500px;
+    height: 500px;
+
+    background: #2563eb;
+
+    opacity: 0.15;
+
+    filter: blur(120px);
+
+    z-index: -1;
+
+}
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    bottom: -200px;
+    right: -200px;
+
+    width: 500px;
+    height: 500px;
+
+    background: #7c3aed;
+
+    opacity: 0.15;
+
+    filter: blur(120px);
+
+    z-index: -1;
+
+}
+
+/* NAVBAR */
+
+.navbar {
+
+    background: rgba(15, 23, 42, 0.75) !important;
+
+    backdrop-filter: blur(18px);
+
+    padding: 18px 30px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow: 0px 5px 25px rgba(0,0,0,0.25);
+
+}
+
+.navbar-brand {
+
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+}
+
+/* HERO SECTION */
+
+.hero-section {
+
+    background: rgba(255,255,255,0.06);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(20px);
+
+    padding: 80px;
+
+    border-radius: 30px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow: 0px 10px 40px rgba(0,0,0,0.35);
+
+    animation: fadeIn 1s ease-in-out;
+
+}
+
+.hero-section::before {
+
+    content: '';
+
+    position: absolute;
+
+    top: -60px;
+    right: -60px;
+
+    width: 220px;
+    height: 220px;
+
+    background: rgba(255,255,255,0.08);
+
+    border-radius: 50%;
+
+}
+
+.hero-section h1 {
+
+    font-weight: 700;
+    line-height: 1.2;
+
+}
+
+.hero-section p {
+
+    opacity: 0.9;
+    font-size: 18px;
+
+}
+
+/* HERO ICON */
+
+.hero-icon {
+
+    font-size: 160px;
+
+    opacity: 0.18;
+
+    animation: pulse 2s infinite;
+
+}
+
+@keyframes pulse {
+
+    0% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.08);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-card {
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(18px);
+
+    border-radius: 24px;
+
+    transition: all 0.4s ease;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+}
+
+.dashboard-card:hover {
+
+    transform: translateY(-12px);
+
+    box-shadow: 0px 20px 40px rgba(0,0,0,0.35);
+
+}
+
+.dashboard-card .card-body {
+
+    padding: 28px;
+
+}
+
+.dashboard-card h2 {
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+}
+
+.dashboard-card h6 {
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+    margin-top: 10px;
+
+}
+
+/* MAIN CARDS */
+
+.card {
+
+    background: rgba(255,255,255,0.06);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(14px);
+
+    border-radius: 24px;
+
+    color: white;
+
+    transition: all 0.3s ease;
+
+}
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+/* TABLE */
+
+.table {
+
+    color: white;
+
+    border-collapse: separate;
+
+    border-spacing: 0 14px;
+
+    margin-bottom: 0;
+
+}
+
+.table thead th {
+
+    background: transparent;
+
+    color: #94a3b8;
+
+    border: none;
+
+    font-size: 14px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    padding: 18px;
+
+}
+
+.table tbody tr {
+
+    background: rgba(255,255,255,0.05);
+
+    backdrop-filter: blur(10px);
+
+    border-radius: 20px;
+
+    transition: 0.3s ease;
+
+}
+
+.table tbody tr:hover {
+
+    background: rgba(255,255,255,0.12);
+
+    transform: scale(1.01);
+
+}
+
+.table td {
+
+    border: none;
+
+    padding: 20px;
+
+    vertical-align: middle;
+
+}
+
+/* INPUTS */
+
+.form-control {
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    color: white;
+
+    padding: 14px;
+
+    border-radius: 14px;
+
+}
+
+.form-control:focus {
+
+    background: rgba(255,255,255,0.12);
+
+    color: white;
+
+    border-color: #3b82f6;
+
+    box-shadow: 0 0 0 0.2rem rgba(59,130,246,0.35);
+
+}
+
+.form-control::placeholder {
+
+    color: rgba(255,255,255,0.55);
+
+}
+
+/* BUTTONS */
+
+.btn {
+
+    border-radius: 14px;
+
+    padding: 12px 22px;
+
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+
+    border: none;
+
+}
+
+.btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.25);
+
+}
+
+/* BADGES */
+
+.badge {
+
+    padding: 10px 16px;
+
+    border-radius: 30px;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+
+}
+
+/* PROGRESS BAR */
+
+.progress {
+
+    height: 14px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.08);
+
+    overflow: hidden;
+
+}
+
+.progress-bar {
+
+    border-radius: 20px;
+
+}
+
+/* ALERTS */
+
+.alert {
+
+    border-radius: 16px;
+
+    border: none;
+
+}
+
+/* FOOTER */
+
+footer {
+
+    color: rgba(255,255,255,0.65);
+
+    font-size: 14px;
+
+    margin-top: 40px;
+
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: #0f172a;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: linear-gradient(
+        135deg,
+        #3b82f6,
+        #7c3aed
+    );
+
+    border-radius: 20px;
+
+}
+
+/* LINKS */
+
+a {
+
+    text-decoration: none;
+
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+/* MAIN CONTAINER */
+
+.container {
+
+    max-width: 95% !important;
+
+}
+
+/* TABLE CARD */
+
+.table-card {
+
+    border-radius: 24px;
+
+    overflow: hidden;
+
+    background: rgba(15,23,42,0.75);
+
+    border: 1px solid rgba(255,255,255,0.06);
+
+    backdrop-filter: blur(18px);
+
+}
+
+/* TABLE RESPONSIVE */
+
+.table-responsive {
+
+    overflow-x: auto;
+
+    border-radius: 20px;
+
+}
+
+/* TABLE */
+
+.table {
+
+    width: 100%;
+
+    min-width: 1000px;
+
+    margin-bottom: 0;
+
+    color: white;
+
+    border-collapse: collapse;
+
+}
+
+/* TABLE HEADER */
+
+.table thead {
+
+    background: rgba(30,41,59,0.95);
+
+}
+
+.table thead th {
+
+    padding: 16px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #cbd5e1;
+
+    border: none;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.8px;
+
+    white-space: nowrap;
+
+}
+
+/* TABLE BODY */
+
+.table tbody tr {
+
+    background: rgba(255,255,255,0.03);
+
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+
+    transition: 0.3s ease;
+
+}
+
+.table tbody tr:hover {
+
+    background: rgba(59,130,246,0.10);
+
+}
+
+/* TABLE DATA */
+
+.table td {
+
+    padding: 15px 16px;
+
+    font-size: 14px;
+
+    border: none;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+}
+
+/* REMOVE HUGE SPACING */
+
+.table tbody tr td:first-child {
+
+    padding-left: 22px;
+
+}
+
+.table tbody tr td:last-child {
+
+    padding-right: 22px;
+
+}
+
+/* BADGES */
+
+.badge {
+
+    padding: 7px 12px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.5px;
+
+}
+
+/* ACTION BUTTONS */
+
+.btn-sm {
+
+    padding: 7px 10px;
+
+    border-radius: 10px;
+
+}
+
+/* SCROLLBAR */
+
+.table-responsive::-webkit-scrollbar {
+
+    height: 8px;
+
+}
+
+.table-responsive::-webkit-scrollbar-track {
+
+    background: rgba(255,255,255,0.05);
+
+    border-radius: 20px;
+
+}
+
+.table-responsive::-webkit-scrollbar-thumb {
+
+    background: linear-gradient(
+        135deg,
+        #3b82f6,
+        #7c3aed
+    );
+
+    border-radius: 20px;
+
+}
+/* HERO CIRCLE */
+
+.hero-circle {
+
+    width: 280px;
+    height: 280px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.06);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 0 30px rgba(59,130,246,0.2),
+        0 0 60px rgba(124,58,237,0.15);
+
+}
+
+/* BETTER BUTTONS */
+
+.btn-light {
+
+    font-weight: 600;
+
+}
+
+.btn-outline-light {
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+}
+
+/* CLEAN TABLE */
+
+.table {
+
+    min-width: 100% !important;
+
+}
+
+.table td,
+.table th {
+
+    white-space: nowrap;
+
+}
+
+/* TABLE CARD */
+
+.table-card {
+
+    overflow: hidden;
+
+}
+/* MODERN NAVBAR */
+
+.custom-navbar {
+
+    background: rgba(15,23,42,0.85);
+
+    backdrop-filter: blur(16px);
+
+    padding: 16px 28px;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+
+}
+
+/* BRAND */
+
+.navbar-brand {
+
+    font-size: 24px;
+
+    letter-spacing: 0.5px;
+
+}
+
+/* NAV LINKS */
+
+.nav-link {
+
+    color: rgba(255,255,255,0.75) !important;
+
+    font-weight: 500;
+
+    transition: 0.3s ease;
+
+    padding: 10px 14px !important;
+
+    border-radius: 10px;
+
+}
+
+/* HOVER */
+
+.nav-link:hover {
+
+    background: rgba(255,255,255,0.08);
+
+    color: white !important;
+
+}
+
+/* ACTIVE */
+
+.nav-link.active {
+
+    background: rgba(59,130,246,0.18);
+
+    color: #60a5fa !important;
+
+}
+
+/* EXPORT BUTTON */
+
+.navbar .btn {
+
+    border-radius: 12px;
+
+}

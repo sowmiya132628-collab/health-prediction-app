@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+body {
+    background: #0a0f1c;
+    color: #e5e7eb;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER */
+.dashboard-header {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.dashboard-header h2 {
+
+    font-size: 28px;
+
+    font-weight: 800;
+
+
+
+    background: linear-gradient(90deg, #38bdf8, #a78bfa, #22c55e);
+
+
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+
+
+    -webkit-text-fill-color: transparent;
+
+    color: transparent;
+
+}
+
+.dashboard-header p {
+    color: #94a3b8;
+    margin-top: 5px;
+}
+
+/* KPI CARDS */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 14px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(56,189,248,0.15);
+}
+
+.kpi-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+.kpi-label {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* CHART CARD */
+.chart-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.chart-card:hover {
+    transform: translateY(-4px);
+}
+
+/* BUTTON */
+.btn-custom {
+    background: linear-gradient(90deg, #38bdf8, #6366f1);
+    border: none;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+</style>
+
+<div class="container mt-3">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h2>🧠 AI Health Analytics Dashboard</h2>
+        <p>Smart patient monitoring and risk prediction system</p>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+
+        <div class="kpi-card">
+            <div class="kpi-value">{{ total_patients }}</div>
+            <div class="kpi-label">Total Patients</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-value">{{ healthy_count }}</div>
+            <div class="kpi-label">Healthy</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-value">{{ diabetes_count }}</div>
+            <div class="kpi-label">Diabetes Risk</div>
+        </div>
+
+        <div class="kpi-card">
+            <div class="kpi-value">{{ heart_count }}</div>
+            <div class="kpi-label">Heart Risk</div>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+    <div class="chart-card">
+        <h5>📊 Disease Risk Distribution</h5>
+        {{ graph1|safe }}
+    </div>
+
+    <div class="chart-card">
+        <h5>📈 Glucose vs Cholesterol</h5>
+        {{ graph2|safe }}
+    </div>
+
+    <div class="chart-card">
+        <h5>🧬 Hemoglobin Analysis</h5>
+        {{ graph3|safe }}
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="text-center mt-4 mb-4">
+        <a href="/" class="btn btn-custom">⬅ Back to Home</a>
+    </div>
+
+</div>
+
+{% endblock %}
